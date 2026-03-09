@@ -250,10 +250,11 @@ const StudentDashboard = () => {
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                                         <h3 style={{ margin: 0, textTransform: 'capitalize' }}>Plan {subscription.plan_type.replace('_', ' ')}</h3>
                                         <span style={{
-                                            background: '#dcfce7', color: '#166534',
+                                            background: (subscription && new Date(subscription.end_date) >= new Date()) ? '#dcfce7' : '#fee2e2',
+                                            color: (subscription && new Date(subscription.end_date) >= new Date()) ? '#166534' : '#991b1b',
                                             padding: '0.25rem 0.75rem', borderRadius: '999px', fontSize: '0.875rem', fontWeight: 'bold'
                                         }}>
-                                            Actif
+                                            {(subscription && new Date(subscription.end_date) >= new Date()) ? 'Actif' : 'Expiré'}
                                         </span>
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
@@ -268,7 +269,7 @@ const StudentDashboard = () => {
                                         <div>
                                             <p style={{ color: 'var(--text-muted)', marginBottom: '0.25rem', fontSize: '0.875rem' }}>Jours restants</p>
                                             <p style={{ fontWeight: '500' }}>
-                                                {Math.ceil((new Date(subscription.end_date) - new Date()) / (1000 * 60 * 60 * 24))} jours
+                                                {Math.max(0, Math.ceil((new Date(subscription.end_date) - new Date()) / (1000 * 60 * 60 * 24)))} jours
                                             </p>
                                         </div>
                                     </div>

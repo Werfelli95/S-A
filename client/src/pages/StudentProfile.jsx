@@ -257,8 +257,8 @@ const StudentProfile = () => {
                                             <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', margin: '0 0 0.5rem 0' }}>
                                                 Abonnement
                                             </p>
-                                            <p style={{ margin: 0, fontWeight: '600', fontSize: '1.1rem', color: subscription ? '#10b981' : '#f59e0b' }}>
-                                                {subscription ? '✓ Actif' : '⚠ Inactif'}
+                                            <p style={{ margin: 0, fontWeight: '600', fontSize: '1.1rem', color: (subscription && new Date(subscription.end_date) >= new Date()) ? '#10b981' : '#f59e0b' }}>
+                                                {(subscription && new Date(subscription.end_date) >= new Date()) ? '✓ Actif' : '⚠ Expiré'}
                                             </p>
                                         </div>
                                     )}
@@ -278,24 +278,24 @@ const StudentProfile = () => {
                                 {subscription ? (
                                     <div style={{
                                         padding: '1.5rem',
-                                        background: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
+                                        background: (subscription && new Date(subscription.end_date) >= new Date()) ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)',
                                         borderRadius: 'var(--border-radius)',
-                                        border: '2px solid #10b981'
+                                        border: (subscription && new Date(subscription.end_date) >= new Date()) ? '2px solid #10b981' : '2px solid #ef4444'
                                     }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                                            <h3 style={{ margin: 0, color: '#065f46' }}>Plan {subscription.plan_type}</h3>
+                                            <h3 style={{ margin: 0, color: (subscription && new Date(subscription.end_date) >= new Date()) ? '#065f46' : '#7f1d1d' }}>Plan {subscription.plan_type}</h3>
                                             <span style={{
-                                                background: '#10b981',
+                                                background: (subscription && new Date(subscription.end_date) >= new Date()) ? '#10b981' : '#ef4444',
                                                 color: 'white',
                                                 padding: '0.25rem 0.75rem',
                                                 borderRadius: '999px',
                                                 fontSize: '0.875rem',
                                                 fontWeight: 'bold'
                                             }}>
-                                                Actif
+                                                {(subscription && new Date(subscription.end_date) >= new Date()) ? 'Actif' : 'Expiré'}
                                             </span>
                                         </div>
-                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', color: '#065f46' }}>
+                                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '1rem', color: (subscription && new Date(subscription.end_date) >= new Date()) ? '#065f46' : '#7f1d1d' }}>
                                             <div>
                                                 <p style={{ fontSize: '0.875rem', margin: '0 0 0.25rem 0', opacity: 0.8 }}>Date de début</p>
                                                 <p style={{ fontWeight: '600', margin: 0 }}>{new Date(subscription.start_date).toLocaleDateString('fr-FR')}</p>
@@ -303,6 +303,10 @@ const StudentProfile = () => {
                                             <div>
                                                 <p style={{ fontSize: '0.875rem', margin: '0 0 0.25rem 0', opacity: 0.8 }}>Date de fin</p>
                                                 <p style={{ fontWeight: '600', margin: 0 }}>{new Date(subscription.end_date).toLocaleDateString('fr-FR')}</p>
+                                            </div>
+                                            <div>
+                                                <p style={{ fontSize: '0.875rem', margin: '0 0 0.25rem 0', opacity: 0.8 }}>Jours restants</p>
+                                                <p style={{ fontWeight: '600', margin: 0 }}>{Math.max(0, Math.ceil((new Date(subscription.end_date) - new Date()) / (1000 * 60 * 60 * 24)))} jours</p>
                                             </div>
                                         </div>
                                     </div>
